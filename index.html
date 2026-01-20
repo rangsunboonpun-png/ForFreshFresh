@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าเว็บตัวอย่าง</title>
+    <link rel="stylesheet" href="App.css">
+</head>
+<body>
+    <div class="bear-container">
+            <audio id="yes-audio" src="beam11.mp3"></audio>
+                <video id="bear-video" class="bear-img" src="beam1.png" controls autoplay loop style="display:none;"></video>
+                <img id="bear-img" class="bear-img" src="beam01.png" alt="bear" style="display:block;" />
+        <div id="bear-question" class="bear-question">เฟรชเฟรชเป็นแฟนกานนนน๊าาาา?</div>
+        <div id="button-group" class="button-group">
+            <button id="yes-btn" class="yes-btn">เป็นอยู่แย้ววว</button>
+            <button id="no-btn" class="no-btn">ม่ายยย</button>
+        </div>
+    </div>
+    <script>
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const bearImg = document.getElementById('bear-img');
+    const bearVideo = document.getElementById('bear-video');
+    let noCount = 0;
+    noBtn.addEventListener('click', function() {
+        noCount++;
+        // เพิ่มขนาดปุ่มใช่ทุกครั้งที่กดปุ่มไม่
+        let yesFontSize = 20 + noCount * 10;
+        let yesPadding = 24 + noCount * 6;
+        yesBtn.style.fontSize = yesFontSize + 'px';
+        yesBtn.style.padding = '10px ' + yesPadding + 'px';
+        // ซ่อนวิดีโอและแสดงรูป
+        bearVideo.style.display = 'none';
+        bearImg.style.display = 'block';
+        if (noCount === 1) {
+            bearImg.src = "beam04.jpg";
+            noBtn.classList.add('no-btn-small');
+            noBtn.textContent = 'ม่ายยยหรอก อิอิ';
+        } else if (noCount === 2) {
+            bearImg.src = "beam05.jpg";
+            noBtn.classList.add('no-btn-smaller');
+            noBtn.textContent = 'ม่ายเป็นหรอกวิศวะเก๊';
+        } else if (noCount === 3) {
+            bearImg.src = "beam03.png";
+            noBtn.classList.add('no-btn-smaller');
+            noBtn.textContent = 'ไม่จิงจิงหย๋อ';
+        } else if (noCount === 4) {
+            bearImg.src = "beam02.jpg";
+            noBtn.classList.add('no-btn-smaller');
+            noBtn.textContent = 'อย่าตอบม่ายเยยย';
+        } else if (noCount === 5) {
+            bearImg.style.display = 'block';
+            bearVideo.style.display = 'none';
+            bearImg.src = "beam13.png";
+            noBtn.style.display = 'none';
+        }
+    });
+    yesBtn.addEventListener('click', function() {
+        bearVideo.style.display = 'block';
+        bearImg.style.display = 'none';
+        bearVideo.src = "beam10.mp4";
+        bearVideo.currentTime = 0;
+        bearVideo.play();
+        // ซ่อนปุ่มใช่และไม่
+        document.getElementById('button-group').style.display = 'none';
+        const bearQ = document.getElementById('bear-question');
+        bearQ.textContent = "เย้! เป็นแฟนกานนแย้วน๊าา เธอเลือกเค้าแย้วเค้าจาม่ายทำให้เธอคิดผิดที่เลือกเค้าเยยย อิอิ จุ๊บบบบบ 💖";
+        document.getElementById('button-group').style.display = 'none';
+    });
+    </script>
+</body>
+</html>

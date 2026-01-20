@@ -1,0 +1,113 @@
+/* Responsive for iPhone 13 & iPhone 13 Pro Max */
+@media only screen and (max-width: 430px) {
+    .bear-container {
+        min-height: 100vh;
+        padding: 0 8px;
+    }
+    .bear-img {
+        width: 90vw;
+        max-width: 370px;
+        margin-top: 24px;
+    }
+    .bear-question {
+        font-size: 20px;
+        margin: 18px 0 12px 0;
+        text-align: center;
+    }
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+    .yes-btn, .no-btn {
+        font-size: 18px;
+        padding: 8px 18px;
+        width: 80vw;
+        max-width: 220px;
+    }
+}
+
+@media only screen and (max-width: 430px) and (min-device-width: 428px) {
+    .bear-img {
+        max-width: 430px;
+    }
+}
+.yes-btn-bigger {
+    font-size: 36px !important;
+    padding: 22px 48px !important;
+    transition: all 0.2s;
+}
+
+.no-btn-smaller {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    transition: all 0.2s;
+}
+.yes-btn-big {
+    font-size: 28px !important;
+    padding: 16px 36px !important;
+    transition: all 0.2s;
+}
+
+.no-btn-small {
+    font-size: 14px !important;
+    padding: 4px 12px !important;
+    transition: all 0.2s;
+}
+body {
+    background: #ffb3a7;
+    margin: 0;
+    font-family: 'Kanit', sans-serif;
+}
+
+.bear-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.bear-img {
+    width: 350px;
+    margin-top: 40px;
+}
+
+.bear-question {
+    font-size: 28px;
+    margin: 30px 0 20px 0;
+    color: #222;
+}
+
+.button-group {
+    display: flex;
+    gap: 16px;
+}
+
+.yes-btn {
+    background: #19b86e;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 24px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.yes-btn:hover {
+    background: #128a4d;
+}
+
+.no-btn {
+    background: #ff5e5e;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 24px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.no-btn:hover {
+    background: #c0392b;
+}
